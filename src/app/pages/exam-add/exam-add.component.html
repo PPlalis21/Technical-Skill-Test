@@ -1,0 +1,61 @@
+<section class="page">
+  <h2>IT 08-2 — เพิ่มข้อสอบ</h2>
+
+  @if (error(); as err) {
+    <div class="alert error">{{ err }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="field">
+      <label for="subject">วิชา <span class="req">*</span></label>
+      <input id="subject" type="text" formControlName="subject" maxlength="150" />
+      @if (form.controls.subject.touched && form.controls.subject.invalid) {
+        <small class="err">กรุณากรอกวิชา</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="question">คำถาม <span class="req">*</span></label>
+      <textarea id="question" rows="3" formControlName="question" maxlength="2000"></textarea>
+      @if (form.controls.question.touched && form.controls.question.invalid) {
+        <small class="err">กรุณากรอกคำถาม</small>
+      }
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="choiceA">ตัวเลือก A <span class="req">*</span></label>
+        <input id="choiceA" type="text" formControlName="choiceA" maxlength="500" />
+      </div>
+      <div class="field">
+        <label for="choiceB">ตัวเลือก B <span class="req">*</span></label>
+        <input id="choiceB" type="text" formControlName="choiceB" maxlength="500" />
+      </div>
+      <div class="field">
+        <label for="choiceC">ตัวเลือก C <span class="req">*</span></label>
+        <input id="choiceC" type="text" formControlName="choiceC" maxlength="500" />
+      </div>
+      <div class="field">
+        <label for="choiceD">ตัวเลือก D <span class="req">*</span></label>
+        <input id="choiceD" type="text" formControlName="choiceD" maxlength="500" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="correctAnswer">คำตอบที่ถูกต้อง <span class="req">*</span></label>
+      <select id="correctAnswer" formControlName="correctAnswer">
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn ghost" (click)="cancel()" [disabled]="saving()">ยกเลิก</button>
+      <button type="submit" class="btn primary" [disabled]="saving()">
+        {{ saving() ? 'กำลังบันทึก...' : 'บันทึก' }}
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,44 @@
+<section class="page">
+  <div class="toolbar">
+    <div>
+      <h2>IT 08-1 — รายการข้อสอบ</h2>
+      <p class="muted">ทั้งหมด {{ exams().length }} ข้อ</p>
+    </div>
+    <button class="btn primary" type="button" (click)="goAdd()">+ เพิ่มข้อสอบ</button>
+  </div>
+
+  @if (error(); as err) {
+    <div class="alert error">{{ err }}</div>
+  }
+
+  @if (loading()) {
+    <div class="muted">กำลังโหลด...</div>
+  } @else if (exams().length === 0) {
+    <div class="empty">ยังไม่มีข้อสอบ — กด "เพิ่มข้อสอบ" เพื่อเริ่มต้น</div>
+  } @else {
+    <table class="exam-table">
+      <thead>
+        <tr>
+          <th style="width: 64px">ข้อที่</th>
+          <th style="width: 160px">วิชา</th>
+          <th>คำถาม</th>
+          <th style="width: 90px">เฉลย</th>
+          <th style="width: 100px">การจัดการ</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (exam of exams(); track exam.id) {
+          <tr>
+            <td data-testid="exam-number">{{ exam.number }}</td>
+            <td>{{ exam.subject }}</td>
+            <td class="question-cell">{{ exam.question }}</td>
+            <td><span class="badge">{{ exam.correctAnswer }}</span></td>
+            <td>
+              <button class="btn danger" type="button" (click)="remove(exam)">ลบ</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
